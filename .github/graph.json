@@ -24,7 +24,8 @@
       "ignore": [
         "docs/DEPLOYMENT.md",
         "LICENSE.md",
-        ".scala-steward.conf"
+        ".scala-steward.conf",
+        ".github/.scala-steward.conf"
       ]
     }, {
       "target": {
