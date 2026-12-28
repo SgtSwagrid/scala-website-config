@@ -1,7 +1,7 @@
 # Packs the production server into a small image that runs `app.jar` beside
 # its static assets. Nothing is built here: `deploy/package.sh` builds both
-# into `dist`, which CI does once on main, from the build it has tested. See
-# docs/DEPLOYMENT.md for how the image reaches a server.
+# into `target/dist`, which CI does once on main, from the build it has
+# tested. See docs/DEPLOYMENT.md for how the image reaches a server.
 
 FROM eclipse-temurin:21-jre-jammy
 WORKDIR /app
@@ -9,7 +9,7 @@ WORKDIR /app
 RUN useradd --system --home-dir /app app \
  && mkdir data \
  && chown app:app data
-COPY dist ./
+COPY target/dist ./
 USER app
 
 # Bind to all interfaces so the server is reachable outside the container, and
