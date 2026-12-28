@@ -1,5 +1,5 @@
-# Packs the production server into a small image that runs `app.jar` beside
-# its static assets. Nothing is built here: `deploy/package.sh` builds both
+# Packs the production server into a small image that runs `app.jar`, which
+# holds its static assets. Nothing is built here: `deploy/package.sh` builds it
 # into `dist`, which CI does once on main, from the build it has tested. See
 # docs/DEPLOYMENT.md for how the image reaches a server.
 
@@ -24,4 +24,4 @@ VOLUME /app/data
 
 # Let the server's networking library load its native code, which newer versions
 # of Java warn about otherwise.
-ENTRYPOINT ["java", "--enable-native-access=ALL-UNNAMED", "-Dassets.dir=/app/assets", "-jar", "app.jar"]
+ENTRYPOINT ["java", "--enable-native-access=ALL-UNNAMED", "-jar", "app.jar"]
